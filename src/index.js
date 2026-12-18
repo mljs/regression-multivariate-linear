@@ -9,6 +9,14 @@ export default class MultivariateLinearRegression {
       this.inputs = y.inputs;
       this.outputs = y.outputs;
       this.intercept = y.intercept;
+      this.statistics = Boolean(y.summary);
+      if (this.statistics) {
+        this.stdError = y.summary.regressionStatistics.standardError;
+        this.stdErrors = y.summary.variables.map(
+          (variable) => variable.standardError,
+        );
+        this.tStats = y.summary.variables.map((variable) => variable.tStat);
+      }
     } else {
       x = new Matrix(x);
       y = new Matrix(y);

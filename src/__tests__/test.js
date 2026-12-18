@@ -3,6 +3,14 @@ import x02Data from '../../data/x02';
 import x42Data from '../../data/x42';
 
 describe('multivariate linear regression', () => {
+  it('can serialize a loaded model with or without statistics', () => {
+    for (const statistics of [true, false]) {
+      const model = new MLR([[1], [2], [3]], [[1], [4], [5]], { statistics });
+      const json = JSON.parse(JSON.stringify(model));
+      expect(JSON.parse(JSON.stringify(MLR.load(json)))).toEqual(json);
+    }
+  });
+
   it('should work with 2 inputs and 3 outputs', () => {
     const mlr = new MLR(
       [
